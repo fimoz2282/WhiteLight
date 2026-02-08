@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhiteLight Loader</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-light">
+  <div id="announceBanner" class="announce-banner glass">
+    <span class="announce-text">Панель работает. WhiteLight Pro — скоро.</span>
+    <button id="announceClose" class="announce-close" aria-label="Закрыть">&times;</button>
+  </div>
+
+  <div class="bg-orbit"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="header glass">
+    <div class="logo">
+      <div class="logo-orb"></div>
+      <div class="logo-text">
+        <span class="logo-main">WhiteLight</span>
+        <span class="logo-sub">loader panel</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-link" data-scroll="#hero">Главная</button>
+      <button class="nav-link" data-modal="howModal">Как это работает</button>
+      <button class="nav-link" data-scroll="#products">Продукты</button>
+      <button class="nav-link" data-modal="faqModal">FAQ</button>
+      <button class="nav-link" data-scroll="#about">О нас</button>
+    </nav>
+
+    <button id="mobileMenuBtn" type="button" class="icon-button mobile-menu-btn" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="hamburger"></span>
+    </button>
+
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-button" aria-label="Переключить тему">
+        <span class="icon-sun"></span>
+        <span class="icon-moon"></span>
+      </button>
+      <button id="logoutBtn" class="btn btn-ghost btn-small hidden">Выйти</button>
+    </div>
+  </header>
+
+  <div id="mobileMenuOverlay" class="mobile-menu-overlay" aria-hidden="true"></div>
+  <div id="mobileMenu" class="mobile-menu" aria-hidden="true" role="navigation">
+    <button class="nav-link" data-scroll="#hero">Главная</button>
+    <button class="nav-link" data-modal="howModal">Как это работает</button>
+    <button class="nav-link" data-scroll="#products">Продукты</button>
+    <button class="nav-link" data-modal="faqModal">FAQ</button>
+    <button class="nav-link" data-scroll="#about">О нас</button>
+  </div>
+
+  <main>
+    <section id="hero" class="hero animate-on-scroll">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Панель для вашего
+          <span class="gradient-text">лоадера</span>
+        </h1>
+        <p class="hero-subtitle">
+          Современный, плавный и удобный интерфейс с акцентом на скорость и безопасность.
+          Управляйте своим лоадером из одной красивой панели.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-scroll="#auth-section">
+            Начать сейчас
+          </button>
+          <button class="btn btn-outline" data-scroll="#about">
+            Узнать о нас больше
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card glass">
+            <span class="stat-label">Онлайн-панель</span>
+            <span class="stat-value">24/7</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-label">Тема</span>
+            <span class="stat-value">Белая / свеч. фиолетовая</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-label">Фокус</span>
+            <span class="stat-value">Безопасность</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-preview glass">
+        <div class="preview-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="preview-title">Loader Dashboard</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring loader-ring-delay"></div>
+            <div class="loader-core"></div>
+          </div>
+          <div class="preview-text">
+            <p>Мы будем помогать тем, кто просит помощи.</p>
+            <p>Всегда на связи, если что-то пойдёт не так.</p>
+            <p>Следим за стабильностью и комфортом.</p>
+            <p class="preview-status">Статус: <span class="status-pill">мы с вами</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="auth-section" class="section auth-section animate-on-scroll">
+      <div class="section-header">
+        <h2>Регистрация и вход</h2>
+        <p>Для доступа к панели зарегистрируйтесь или войдите в уже существующий аккаунт. Доступ только по учётке.</p>
+      </div>
+
+      <div class="auth-grid">
+        <div class="auth-card glass">
+          <div class="auth-tabs">
+            <button id="tabRegister" class="auth-tab active" data-tab="register">Регистрация</button>
+            <button id="tabLogin" class="auth-tab" data-tab="login">Вход</button>
+          </div>
+
+          <div id="registerForm" class="auth-form active">
+            <div class="form-group">
+              <label for="regUsername">Логин</label>
+              <input id="regUsername" type="text" placeholder="Придумайте логин" autocomplete="username" />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Почта</label>
+              <input id="regEmail" type="email" placeholder="Ваш email" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Пароль</label>
+              <input id="regPassword" type="password" placeholder="Придумайте пароль" autocomplete="new-password" />
+            </div>
+
+            <div class="captcha-block">
+              <div class="captcha-label-row">
+                <label>Капча</label>
+                <button type="button" class="link" id="refreshRegisterCaptcha">Обновить</button>
+              </div>
+              <div class="captcha-row">
+                <div id="registerCaptchaCode" class="captcha-code"></div>
+                <input id="registerCaptchaInput" type="text" placeholder="Введите текст сверху" />
+              </div>
+            </div>
+
+            <button id="registerSubmit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+            <p class="form-hint">Уже есть аккаунт? <button class="link" data-switch="login">Войти</button></p>
+          </div>
+
+          <div id="loginForm" class="auth-form">
+            <div class="form-group">
+              <label for="loginUsername">Логин</label>
+              <input id="loginUsername" type="text" placeholder="Ваш логин" autocomplete="username" />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Пароль</label>
+              <input id="loginPassword" type="password" placeholder="Ваш пароль" autocomplete="current-password" />
+            </div>
+
+            <div class="captcha-block">
+              <div class="captcha-label-row">
+                <label>Капча</label>
+                <button type="button" class="link" id="refreshLoginCaptcha">Обновить</button>
+              </div>
+              <div class="captcha-row">
+                <div id="loginCaptchaCode" class="captcha-code"></div>
+                <input id="loginCaptchaInput" type="text" placeholder="Введите текст сверху" />
+              </div>
+            </div>
+
+            <button id="loginSubmit" class="btn btn-primary btn-full">Войти</button>
+            <p class="form-hint">Нет аккаунта? <button class="link" data-switch="register">Создать</button></p>
+          </div>
+        </div>
+
+        <div class="auth-info glass">
+          <h3>Почему именно мы?</h3>
+          <ul class="feature-list">
+            <li>
+              <span class="feature-icon pulse"></span>
+              <div>
+                <div class="feature-title">Фокус на удобстве</div>
+                <div class="feature-text">Минимум лишнего, максимум нужных функций. Быстрый доступ к основным действиям.</div>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon shield"></span>
+              <div>
+                <div class="feature-title">Безопасность</div>
+                <div class="feature-text">Капча и защита от простых подборов. Логику сервера вы сможете подключить сами.</div>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon theme"></span>
+              <div>
+                <div class="feature-title">Смена темы</div>
+                <div class="feature-text">Белая и светло-фиолетовая темы с плавными анимациями.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section products-section animate-on-scroll">
+      <div class="section-header">
+        <h2>Продукты</h2>
+        <p>Выберите продукт для вашего лоадера.</p>
+      </div>
+
+      <div id="productsRegisterHint" class="products-register-hint glass">
+        <span class="products-hint-icon">ℹ</span>
+        <span>Чтобы воспользоваться продуктом, зарегистрируйтесь на сайте.</span>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card glass">
+          <span class="product-badge product-badge-free">Бесплатно</span>
+          <h3 class="product-title">WhiteLight Free</h3>
+          <p class="product-desc"><a href="https://t.me/whitelight148852" target="_blank" rel="noopener noreferrer" class="product-link">Ссылка на наш телеграм канал</a></p>
+          <button id="productFreeBtn" class="btn btn-primary product-btn" data-scroll="#auth-section">Получить</button>
+        </div>
+
+        <div class="product-card glass product-unavailable">
+          <span class="product-badge product-badge-unavailable">Временно недоступен</span>
+          <h3 class="product-title">WhiteLight Pro</h3>
+          <p class="product-desc">Скачивание лоадера WhiteLight Pro.</p>
+          <button class="btn btn-outline product-btn" disabled>Скоро</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about-section animate-on-scroll">
+      <div class="section-header">
+        <h2>О нас</h2>
+        <p>Немного о команде WhiteLight.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card glass">
+          <h3>Кто мы?</h3>
+          <p>
+            Мы пока не огромная команда, но мы живые, вовлечённые и действительно любим то, что делаем.
+            Для нас важен каждый пользователь — будем ждать каждого и помогать на всех этапах.
+          </p>
+          <p>
+            Наша цель — сделать управление вашим лоадером максимально простым, безопасным и визуально приятным.
+            Мы строим панель, в которую приятно заходить каждый день.
+          </p>
+        </div>
+
+        <div class="about-card glass">
+          <h3>Как с нами связаться?</h3>
+          <p>Если есть вопросы, идеи или предложения — пишите нам в Telegram.</p>
+          <a href="https://t.me/whitelight148852" target="_blank" rel="noopener noreferrer" class="tg-card">
+            <div class="tg-icon"></div>
+            <div class="tg-content">
+              <span class="tg-label">Наш Telegram</span>
+              <span class="tg-link">@whitelight148852</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> WhiteLight Loader. Все права защищены.</span>
+    <span class="footer-dot">•</span>
+    <span>Сделано с вниманием к деталям.</span>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Наверх" title="Наверх">↑</button>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="howModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="howModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box glass">
+      <button class="modal-close" aria-label="Закрыть">&times;</button>
+      <h2 id="howModalTitle" class="modal-title">Как это работает</h2>
+      <p class="modal-subtitle">Четыре простых шага до вашего лоадера.</p>
+      <div class="modal-steps">
+        <div class="step-card glass">
+          <span class="step-num">1</span>
+          <h3>Регистрация</h3>
+          <p>Создайте учётную запись на сайте — логин, почта, пароль и капча.</p>
+        </div>
+        <div class="step-card glass">
+          <span class="step-num">2</span>
+          <h3>Выбор продукта</h3>
+          <p>Выберите WhiteLight Free или Pro в зависимости от ваших задач.</p>
+        </div>
+        <div class="step-card glass">
+          <span class="step-num">3</span>
+          <h3>Скачивание</h3>
+          <p>Получите ссылку на лоадер через наш Telegram-канал.</p>
+        </div>
+        <div class="step-card glass">
+          <span class="step-num">4</span>
+          <h3>Готово</h3>
+          <p>Устанавливайте и используйте. При вопросах — пишите в поддержку.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="faqModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="faqModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box glass">
+      <button class="modal-close" aria-label="Закрыть">&times;</button>
+      <h2 id="faqModalTitle" class="modal-title">Часто задаваемые вопросы</h2>
+      <p class="modal-subtitle">Ответы на типичные вопросы.</p>
+      <div class="faq-list">
+        <details class="faq-item glass">
+          <summary class="faq-question">Нужна ли регистрация для использования?</summary>
+          <p class="faq-answer">Да. Доступ к продуктам и ссылкам выдаётся только зарегистрированным пользователям.</p>
+        </details>
+        <details class="faq-item glass">
+          <summary class="faq-question">Чем отличается Free и Pro?</summary>
+          <p class="faq-answer">Free — бесплатная версия с основным функционалом. Pro — расширенная версия с дополнительными возможностями (в разработке).</p>
+        </details>
+        <details class="faq-item glass">
+          <summary class="faq-question">Как получить поддержку?</summary>
+          <p class="faq-answer">Напишите нам в Telegram — <a href="https://t.me/whitelight148852" target="_blank" rel="noopener noreferrer" class="product-link">@whitelight148852</a>. Отвечаем по мере возможности.</p>
+        </details>
+        <details class="faq-item glass">
+          <summary class="faq-question">Безопасно ли использовать?</summary>
+          <p class="faq-answer">Мы делаем упор на безопасность: капча, защита данных, минимальные требования. Используйте на свой риск и только в легальных целях.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
